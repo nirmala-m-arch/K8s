@@ -1,6 +1,4 @@
 # K8s
-Kubernetes voting system
-
 Short notes:
 
 K8s,
