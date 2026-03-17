@@ -1,0 +1,50 @@
+# Kubernetes Nginx Deployment
+
+## 📌 Overview
+This project demonstrates deploying an Nginx application on a Kubernetes cluster using Deployment and Service resources. It showcases how to manage containerized applications, expose them externally, and ensure high availability.
+
+---
+
+## ⚙️ Architecture
+- **Deployment**: Manages Nginx pods and ensures desired replicas are running
+- **Service (NodePort)**: Exposes the application externally
+- **Pods**: Run Nginx containers
+
+---
+
+## 🧱 Kubernetes Components Used
+
+### 1. Deployment
+- Creates and manages 2 replicas of Nginx pods
+- Ensures high availability
+- Uses labels and selectors for pod management
+
+### 2. Service (NodePort)
+- Exposes the application outside the cluster
+- Maps port `80` → `30002` on node
+- Enables external access via Node IP
+
+---
+
+## 📂 YAML Configuration
+
+### 🔹 Deployment
+- Image: `nginx`
+- Replicas: `2`
+- Container Port: `80`
+- Labels: `app=nginxapp`, `type=nxapp`
+
+### 🔹 Service
+- Type: `NodePort`
+- Port: `80`
+- TargetPort: `80`
+- NodePort: `30002`
+- Selector: `app=nginxapp`
+
+---
+
+## 🚀 Steps to Run
+
+### 1. Apply Deployment
+```bash
+kubectl apply -f deployment.yaml
